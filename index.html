@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Budget Calculator</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+            width: 420px;
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            color: #34495e;
+        }
+        input {
+            width: 95%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+        }
+        input:focus {
+            border-color: #2980b9;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #1f6391;
+        }
+        .result {
+            margin-top: 20px;
+            background: #ecf0f1;
+            padding: 12px;
+            border-radius: 8px;
+            color: #2c3e50;
+        }
+        .result p {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Budget Calculator</h2>
+
+        <label>Total Income (₹):</label>
+        <input type="number" id="income" placeholder="Enter your income">
+
+        <label>Room Rent (%):</label>
+        <input type="number" id="rent" placeholder="Enter percentage for rent">
+
+        <label>Accessories (%):</label>
+        <input type="number" id="accessories" placeholder="Enter percentage for accessories">
+
+        <label>Emergency (%):</label>
+        <input type="number" id="emergency" placeholder="Enter percentage for emergency">
+
+        <label>Savings (%):</label>
+        <input type="number" id="savings" placeholder="Enter percentage for savings">
+
+        <button id="calculate">Evaluate My Money</button>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $("#calculate").click(function () {
+                let income = parseFloat($("#income").val());
+                let rent = parseFloat($("#rent").val());
+                let accessories = parseFloat($("#accessories").val());
+                let emergency = parseFloat($("#emergency").val());
+                let savings = parseFloat($("#savings").val());
+
+                if (isNaN(income) || income <= 0) {
+                    alert("⚠️ Please enter a valid income.");
+                    return;
+                }
+
+                let totalPercent = rent + accessories + emergency + savings;
+
+                if (totalPercent !== 100) {
+                    alert("⚠️ The total percentage must be exactly 100.");
+                    return;
+                }
+
+                let rentAmt = (income * rent) / 100;
+                let accAmt = (income * accessories) / 100;
+                let emeAmt = (income * emergency) / 100;
+                let savAmt = (income * savings) / 100;
+
+                $("#result").html(
+                    "<p><b>Room Rent:</b> ₹" + rentAmt.toFixed(2) + "</p>" +
+                    "<p><b>Accessories:</b> ₹" + accAmt.toFixed(2) + "</p>" +
+                    "<p><b>Emergency:</b> ₹" + emeAmt.toFixed(2) + "</p>" +
+                    "<p><b>Savings:</b> ₹" + savAmt.toFixed(2) + "</p>"
+                );
+            });
+        });
+    </script>
+</body>
+</html>
